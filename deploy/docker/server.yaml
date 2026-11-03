@@ -1,0 +1,24 @@
+# Config for docker-compose.yml. Change the database password here and in docker-compose.yml.
+listen: ["0.0.0.0:8480"]
+database: postgres://fleetd:fleetd@db:5432/fleetd?sslmode=disable
+# Language of alerts, e-mails and API errors: en (default) or zh.
+# language: en
+key_file: /var/lib/fleetd/server.key
+
+# Set to true when a reverse proxy on the same host (nginx, Caddy, cloudflared) terminates HTTPS
+# and connects from loopback. Inside Docker the proxy is not on loopback, so keep it false.
+trust_loopback_proxy: false
+
+# Public key printed by `fleetd-release keygen`; enables agent installs and updates.
+# release_key: <release_key>
+
+# Optional private-network agent endpoint, offered in the admin page's install command.
+# internal_agent_url: ws://10.0.0.1:8480/agent/ws
+
+# smtp:
+#   host: smtp.example.com
+#   port: 465
+#   username: alerts@example.com
+#   password: change-me
+#   from: alerts@example.com
+#   to: [you@example.com]

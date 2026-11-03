@@ -1,0 +1,33 @@
+# Try fleetd locally:  docker compose up -d
+# then create an admin: docker compose run --rm fleetd admin-add admin
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: fleetd
+      POSTGRES_PASSWORD: fleetd   # change together with deploy/docker/server.yaml
+      POSTGRES_DB: fleetd
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "fleetd"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  fleetd:
+    build: .
+    image: fleetd-server
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./deploy/docker/server.yaml:/etc/fleetd/server.yaml:ro
+      - data:/var/lib/fleetd
+    ports:
+      - "8480:8480"
+    restart: unless-stopped
+
+volumes:
+  db:
+  data:

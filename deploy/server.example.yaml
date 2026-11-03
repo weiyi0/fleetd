@@ -1,0 +1,33 @@
+# /etc/fleetd/server.yaml  (chmod 640, root:fleetd)
+listen: ["127.0.0.1:8480"]         # add a private address, e.g. "10.0.0.1:8480", for agents on a VPN
+database: postgres://fleetd:CHANGE_ME@127.0.0.1:5432/fleetd
+# Language of alerts, e-mails and API errors: en (default) or zh.
+# language: en
+key_file: /etc/fleetd/server.key
+
+# A reverse proxy on this host (nginx, Caddy, cloudflared) terminates HTTPS and forwards
+# X-Forwarded-For / X-Forwarded-Proto from 127.0.0.1.
+trust_loopback_proxy: true
+
+# Public key from `fleetd-release keygen`; agents installed from this server trust it for updates.
+release_key: <release_key>
+
+# Optional: agent endpoint on a private network, offered by the admin page's install command.
+# internal_agent_url: ws://10.0.0.1:8480/agent/ws
+
+smtp:                  # leave host empty to only show alerts in the admin page
+  host: smtp.example.com
+  port: 465            # 465 = implicit TLS, 587 = STARTTLS
+  username: alerts@example.com
+  password: CHANGE_ME
+  from: alerts@example.com
+  to: [you@example.com]
+
+alerts:                # defaults shown
+  offline: 40s
+  cpu_percent: 90
+  mem_percent: 90
+  sustain: 5m
+  disk_percent: 90
+  inode_percent: 90
+  wg_handshake: 5m     # 0 disables

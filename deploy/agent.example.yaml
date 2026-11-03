@@ -1,0 +1,18 @@
+# /etc/fleetd/agent.yaml  (chmod 600). Normally written by the one-line installer:
+#   curl -fsSL https://fleetd.example.com/install.sh | sh -s -- --permission full
+server_url: wss://fleetd.example.com/agent/ws   # or ws://10.0.0.1:8480/agent/ws on a private network
+server_key: <server public key, shown in the admin page under Settings>
+# Public key from `fleetd-release keygen`; enables remote updates. Leave empty to disable them.
+release_key: <release_key>
+
+# What signed commands may do on this machine. The server cannot change this.
+#   monitor   (default) only report metrics, refuse every command
+#   allowlist only the named actions below
+#   full      any command as root, and the web terminal
+permission: monitor
+trusted_signers:          # admin signing keys, listed in the admin page under Settings
+  - <signer public key>
+# allowlist:
+#   restart-nginx: [systemctl, restart, nginx]
+# Replay protection state. OpenWrt keeps /var in RAM, use /etc/fleetd there.
+# state_dir: /var/lib/fleetd

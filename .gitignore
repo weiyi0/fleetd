@@ -1,0 +1,24 @@
+# build output
+/bin/
+/dist/
+*.exe
+# web
+/web/node_modules/
+/web/dist/
+# local secrets / config
+*.key
+*.pem
+/server/server.yaml
+/agent/agent.yaml
+/server/internal/server/webdist/*
+!/server/internal/server/webdist/.gitkeep
+# offline release signing key: never commit, never copy to the server
+/release.key
+
+# local notes with real hosts and addresses
+/private/
+# docs site
+/docs/node_modules/
+/docs/.vuepress/dist/
+/docs/.vuepress/.temp/
+/docs/.vuepress/.cache/

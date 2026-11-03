@@ -1,0 +1,25 @@
+[Unit]
+Description=fleetd server
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+User=fleetd
+Group=fleetd
+ExecStart=/usr/local/bin/fleetd-server -config /etc/fleetd/server.yaml serve
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target

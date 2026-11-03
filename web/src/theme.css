@@ -1,0 +1,83 @@
+/* fleetd visual system: light, quiet surfaces; color is reserved for machine state.
+   Arco reads its colors from these RGB-triple variables, so overriding them restyles every component. */
+body {
+  /* primary: deep teal, used for links, focus and the active nav item */
+  --primary-1: 236, 246, 245;
+  --primary-2: 204, 231, 228;
+  --primary-3: 153, 207, 201;
+  --primary-4: 94, 173, 165;
+  --primary-5: 41, 140, 131;
+  --primary-6: 15, 118, 110;
+  --primary-7: 13, 94, 88;
+  --success-6: 21, 128, 61;
+  --warning-6: 180, 83, 9;
+  --danger-6: 185, 28, 28;
+
+  --color-bg-1: #ffffff;
+  --color-bg-2: #ffffff;
+  --color-fill-1: #f6f7f8;
+  --color-fill-2: #f1f2f4;
+  --color-fill-3: #e9ebee;
+  --color-border-1: #eceef1;
+  --color-border-2: #e3e5e9;
+  --color-border: #e3e5e9;
+  --color-text-1: #1c1f23;
+  --color-text-2: #3d434b;
+  --color-text-3: #6b7280;
+
+  --page-bg: #f7f8f9;
+  --ok: rgb(21, 128, 61);
+  --warn: rgb(180, 83, 9);
+  --bad: rgb(185, 28, 28);
+  --radius: 8px;
+
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--color-text-1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono { font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace; font-size: 13px; }
+.muted { color: var(--color-text-3); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Page scaffold: a title with one line of context, then flat bordered panels. */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.page-head h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.page-head p { margin: 4px 0 0; color: var(--color-text-3); }
+
+.panel { background: #fff; border: 1px solid var(--color-border-2); border-radius: var(--radius); }
+.panel + .panel, .panel-gap { margin-top: 16px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--color-border-1); }
+.panel-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.panel-body { padding: 16px; }
+
+/* Flat cards: no shadows anywhere, borders carry structure. */
+.arco-card { border-radius: var(--radius); }
+.arco-card-bordered { border-color: var(--color-border-2); }
+
+/* Dense, quiet tables. */
+.arco-table-th { background: #fafbfc !important; color: var(--color-text-3); font-weight: 500; font-size: 13px; }
+.arco-table-td { border-bottom-color: var(--color-border-1) !important; }
+.arco-table-tr:hover .arco-table-td { background: #fafbfc !important; }
+.arco-table-container { border: none !important; }
+
+.arco-btn { border-radius: 6px; }
+a, .arco-link { color: rgb(var(--primary-6)); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid rgb(var(--primary-5)); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Inputs: white fields with a visible edge, so they stand out from the page background. */
+.arco-input-wrapper, .arco-textarea-wrapper, .arco-select-view, .arco-input-number, .arco-picker {
+  background: #fff !important;
+  border: 1px solid var(--color-border-2) !important;
+}
+.arco-input-wrapper:hover, .arco-textarea-wrapper:hover, .arco-select-view:hover { border-color: rgb(var(--primary-4)) !important; }
+.arco-input-wrapper.arco-input-focus, .arco-textarea-focus, .arco-select-view-focus { border-color: rgb(var(--primary-6)) !important; }
